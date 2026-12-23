@@ -23,7 +23,7 @@ Requires Windows 10 or 11 and Python 3.10+. Voice mode also needs a microphone a
 ### 1. Get the code
 
 ```powershell
-git clone https://github.com/<you>/ultron-assistant.git
+git clone https://github.com/sai262009/ultron-assistant.git
 cd ultron-assistant
 python -m venv .venv
 .venv\Scripts\activate
