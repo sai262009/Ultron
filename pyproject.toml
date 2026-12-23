@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ultron-assistant"
+version = "1.0.0"
+description = "Conversational assistant that talks, remembers and drives a Windows PC, built on Gemini and LangGraph"
+keywords = ["assistant", "voice", "gemini", "langgraph", "rag", "windows", "automation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "uiautomation; sys_platform == 'win32'",
+    "google-genai>=2",
+    "sounddevice",
+    "numpy",
+    "pillow",
+    "vosk",
+    "langgraph>=1.2",
+    "langgraph-checkpoint-sqlite>=3",
+    "langchain>=1",
+    "langfuse>=4",
+    "python-dotenv",
+    "pyperclip",
+    "send2trash",
+    "websocket-client",
+    "PySide6-Essentials",
+    "prompt_toolkit>=3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+pdf = ["pypdf"]
+
+[project.scripts]
+ultron = "ultron.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ultron*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,16 @@
+uiautomation; sys_platform == "win32"
+google-genai>=2
+sounddevice
+numpy
+pillow
+vosk
+langgraph>=1.2
+langgraph-checkpoint-sqlite>=3
+langchain>=1
+langfuse>=4
+python-dotenv
+pyperclip
+send2trash
+PySide6-Essentials
+websocket-client
+prompt_toolkit>=3

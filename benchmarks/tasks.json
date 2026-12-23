@@ -1,0 +1,271 @@
+{
+ "about": "Safe tasks grouped by the tier Ultron is expected to use. hint is the complexity the voice/chat model would pass (simple/complex/extensive); expect_tier is our best guess, the report shows what really happened. kind: single = one action, multi = several steps. check verifies a window or the reply; cleanup lists processes to close after.",
+ "tasks": [
+  {
+   "id": "t01",
+   "category": "instant",
+   "task": "what time is it",
+   "hint": null,
+   "expect_tier": 0,
+   "kind": "single",
+   "check": {
+    "result_regex": "\\\\d{1,2}:\\\\d{2}"
+   },
+   "cleanup": []
+  },
+  {
+   "id": "t02",
+   "category": "instant",
+   "task": "open notepad",
+   "hint": null,
+   "expect_tier": 0,
+   "kind": "single",
+   "check": {
+    "window": "notepad"
+   },
+   "cleanup": [
+    "notepad.exe"
+   ]
+  },
+  {
+   "id": "t03",
+   "category": "instant",
+   "task": "open calculator",
+   "hint": null,
+   "expect_tier": 0,
+   "kind": "single",
+   "check": {
+    "window": "calculator"
+   },
+   "cleanup": [
+    "CalculatorApp.exe"
+   ]
+  },
+  {
+   "id": "t04",
+   "category": "instant",
+   "task": "show the desktop",
+   "hint": null,
+   "expect_tier": 0,
+   "kind": "single",
+   "check": null,
+   "cleanup": []
+  },
+  {
+   "id": "t05",
+   "category": "instant",
+   "task": "set a timer for 1 minute",
+   "hint": null,
+   "expect_tier": 0,
+   "kind": "single",
+   "check": null,
+   "cleanup": []
+  },
+  {
+   "id": "t06",
+   "category": "instant",
+   "task": "take a screenshot",
+   "hint": null,
+   "expect_tier": 0,
+   "kind": "single",
+   "check": null,
+   "cleanup": []
+  },
+  {
+   "id": "t07",
+   "category": "draw",
+   "task": "draw an arrow to the start button",
+   "hint": null,
+   "expect_tier": 0,
+   "kind": "single",
+   "check": null,
+   "cleanup": []
+  },
+  {
+   "id": "t08",
+   "category": "draw",
+   "task": "circle the start button",
+   "hint": null,
+   "expect_tier": 0,
+   "kind": "single",
+   "check": null,
+   "cleanup": []
+  },
+  {
+   "id": "t09",
+   "category": "ui",
+   "task": "open chrome and go to wikipedia.org",
+   "hint": null,
+   "expect_tier": 0,
+   "kind": "multi",
+   "check": {
+    "window": "wikipedia"
+   },
+   "cleanup": []
+  },
+  {
+   "id": "t10",
+   "category": "ui",
+   "task": "open notepad and type hello from ultron",
+   "hint": "simple",
+   "expect_tier": 1,
+   "kind": "multi",
+   "check": {
+    "window": "notepad"
+   },
+   "cleanup": [
+    "notepad.exe"
+   ]
+  },
+  {
+   "id": "t11",
+   "category": "draw",
+   "task": "draw a star on my screen",
+   "hint": "simple",
+   "expect_tier": 1,
+   "kind": "single",
+   "check": null,
+   "cleanup": []
+  },
+  {
+   "id": "t12",
+   "category": "draw",
+   "task": "show the text 'benchmark running' on my screen",
+   "hint": "simple",
+   "expect_tier": 1,
+   "kind": "single",
+   "check": null,
+   "cleanup": []
+  },
+  {
+   "id": "t13",
+   "category": "research",
+   "task": "who invented the transistor",
+   "hint": "simple",
+   "expect_tier": 1,
+   "kind": "single",
+   "check": {
+    "result_regex": "Bardeen|Brattain|Shockley"
+   },
+   "cleanup": []
+  },
+  {
+   "id": "t14",
+   "category": "research",
+   "task": "what is the capital of Australia",
+   "hint": "simple",
+   "expect_tier": 1,
+   "kind": "single",
+   "check": {
+    "result_regex": "Canberra"
+   },
+   "cleanup": []
+  },
+  {
+   "id": "t15",
+   "category": "agent",
+   "task": "what is on my screen right now",
+   "hint": "simple",
+   "expect_tier": 1,
+   "kind": "single",
+   "check": null,
+   "cleanup": []
+  },
+  {
+   "id": "t16",
+   "category": "ui",
+   "task": "open calculator and multiply 123 by 45",
+   "hint": "complex",
+   "expect_tier": 2,
+   "kind": "multi",
+   "check": {
+    "result_regex": "5,?535"
+   },
+   "cleanup": [
+    "CalculatorApp.exe"
+   ]
+  },
+  {
+   "id": "t17",
+   "category": "ui",
+   "task": "open the settings app and tell me what the first page shows",
+   "hint": "complex",
+   "expect_tier": 2,
+   "kind": "multi",
+   "check": null,
+   "cleanup": [
+    "SystemSettings.exe"
+   ]
+  },
+  {
+   "id": "t18",
+   "category": "agent",
+   "task": "open notepad, type a short haiku about robots, then tell me when you are done",
+   "hint": "complex",
+   "expect_tier": 2,
+   "kind": "multi",
+   "check": {
+    "window": "notepad"
+   },
+   "cleanup": [
+    "notepad.exe"
+   ]
+  },
+  {
+   "id": "t19",
+   "category": "agent",
+   "task": "open chrome, search for the tallest mountain in the world, then tell me its height",
+   "hint": "complex",
+   "expect_tier": 2,
+   "kind": "multi",
+   "check": {
+    "result_regex": "8,?8\\d\\d|29,?0\\d\\d|Everest"
+   },
+   "cleanup": []
+  },
+  {
+   "id": "t20",
+   "category": "code",
+   "task": "write python code that prints the first 10 prime numbers and run it",
+   "hint": null,
+   "expect_tier": 3,
+   "kind": "multi",
+   "check": {
+    "result_regex": "2.*3.*5.*7.*11.*13.*17.*19.*23.*29"
+   },
+   "cleanup": []
+  },
+  {
+   "id": "t21",
+   "category": "code",
+   "task": "use python to compute 2 to the power of 64",
+   "hint": null,
+   "expect_tier": 3,
+   "kind": "multi",
+   "check": {
+    "result_regex": "18,?446,?744,?073,?709,?551,?616"
+   },
+   "cleanup": []
+  },
+  {
+   "id": "t22",
+   "category": "research",
+   "task": "research the pros and cons of electric versus petrol cars, then summarize them in three bullet points",
+   "hint": "extensive",
+   "expect_tier": 3,
+   "kind": "multi",
+   "check": null,
+   "cleanup": []
+  },
+  {
+   "id": "t23",
+   "category": "research",
+   "task": "compare python and javascript for beginners, then summarize the differences in three short bullet points",
+   "hint": "extensive",
+   "expect_tier": 3,
+   "kind": "multi",
+   "check": null,
+   "cleanup": []
+  }
+ ]
+}
