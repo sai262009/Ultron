@@ -1,127 +1,396 @@
-# Ultron
+# ULTRON — Autonomous AI Desktop Assistant
 
-A conversational assistant for Windows that talks, remembers and drives your PC, built on Gemini and LangGraph.
+\<p align="center">   \<strong>A conversational AI that doesn't just answer. It acts.\</strong> \</p>
 
-## What it can do
+\<p align="center">   An intelligent Windows desktop assistant powered by Google Gemini and LangGraph, capable of understanding your screen, controlling applications, managing files, researching the web, writing code, and remembering information. \</p>
 
-| Area | Capabilities |
-| --- | --- |
-| Screen | Reads all monitors, takes screenshots, points at, highlights and draws on things |
-| Apps and windows | Opens and switches apps, clicks, types, scrolls, presses keys, controls media and volume |
-| Web | Searches inside sites, reads pages, researches with sources, controls the browser through DevTools |
-| Files | Finds, reads, writes, moves, copies and deletes (to the Recycle Bin) |
-| Code | Writes and runs Python or JavaScript |
-| Memory | Remembers facts and past conversations, keeps a searchable knowledge base |
-| Daily tasks | To-dos, timers, clipboard, email and calendar drafts |
+---
 
-It also runs several tasks at once and accepts new instructions while working. All tools are listed in [docs/TOOLS.md](docs/TOOLS.md).
+## Overview
 
-## Install
+Ultron is an AI-powered desktop assistant designed to bridge the gap between conversational AI and real-world computer interaction.
 
-Requires Windows 10 or 11 and Python 3.10+. Voice mode also needs a microphone and speakers.
+Instead of simply telling you how to perform a task, Ultron can execute it.
 
-### 1. Get the code
+From opening applications and manipulating files to researching websites, writing code, and interacting with your desktop, Ultron acts as an intelligent interface between natural language and your operating system.
+
+**Built around three core principles:**
+
+- **Understand** — Interpret natural language, screen content, and user intent.
+- **Reason** — Plan tasks, select tools, and handle multi-step operations.
+- **Execute** — Interact with applications, files, browsers, and the operating system.
+
+---
+
+## Key Features
+
+| Category                  | Capabilities                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| 🖥️ Desktop Vision        | Multi-monitor screenshots, screen understanding, visual pointers and highlights |
+| 🖱️ Computer Control      | Mouse movement, clicking, typing, scrolling, keyboard shortcuts                 |
+| 🪟 Application Management | Launch and switch applications, control windows                                 |
+| 🌐 Web Intelligence       | Search websites, browse pages, research topics with sources                     |
+| 📁 File Management        | Find, read, write, move, copy, and delete files                                 |
+| 💻 Code Execution         | Generate and execute Python and JavaScript                                      |
+| 🧠 Long-term Memory       | Store facts, conversations, notes, and searchable knowledge                     |
+| 🎙️ Voice Interaction     | Wake-word activation and conversational voice sessions                          |
+| ⚡ Task Management         | Concurrent tasks, timers, to-dos, clipboard operations                          |
+| 📧 Productivity           | Email and calendar drafting                                                     |
+
+---
+
+## System Architecture
+
+Ultron uses a multi-layer architecture to translate natural language into executable computer actions.
+
+### High-level architecture
+
+```mermaid
+flowchart TD
+    A["User Input"] --> B{"Input Mode"}
+    B --> C["Text Interface"]
+    B --> D["Voice Interface"]
+
+    C --> E["Intent Processing"]
+    D --> E
+
+    E --> F{"Request Type"}
+
+    F -->|"Simple Command"| G["Fast Execution Path"]
+    F -->|"Complex Request"| H["Gemini AI Worker"]
+    F -->|"Advanced Planning / Coding"| I["Larger Model"]
+
+    G --> J["Tool Selection"]
+    H --> J
+    I --> J
+
+    J --> K["Execution Layer"]
+
+    K --> L["Desktop Control"]
+    K --> M["Browser & Web"]
+    K --> N["File System"]
+    K --> O["Code Runtime"]
+    K --> P["Memory & Knowledge Base"]
+
+    L --> Q["Execution Result"]
+    M --> Q
+    N --> Q
+    O --> Q
+    P --> Q
+
+    Q --> R["Response to User"]
+```
+
+### How a request is processed
+
+1. **Input:** The user provides an instruction through text or voice.
+2. **Interpretation:** Ultron identifies the requested task.
+3. **Routing:** Simple commands use the fast execution path. More complex tasks are delegated to AI workers.
+4. **Tool selection:** The appropriate desktop, browser, file, or productivity tools are selected.
+5. **Execution:** The selected tools perform the requested operations.
+6. **Response:** Results are returned to the user.
+
+---
+
+## Execution & Task Management
+
+Ultron is designed to handle more than one operation at a time.
+
+It supports concurrent tasks and allows users to submit new instructions while existing work is running.
+
+```mermaid
+flowchart TD
+    A["New User Instruction"] --> B["Task Creation"]
+    B --> C["Task Processing"]
+
+    C --> D["Tool Execution"]
+    D --> E{"Completed?"}
+
+    E -->|"No"| F["Continue Processing"]
+    F --> D
+
+    E -->|"Yes"| G["Return Result"]
+
+    H["New Instruction"] --> B
+    I["F12 / Stop Command"] --> J["Abort Task"]
+```
+
+The user can monitor task status and interrupt execution when necessary.
+
+---
+
+## Computer Interaction
+
+Ultron connects natural language instructions to actual operating-system operations.
+
+| User Instruction            | Expected Action             |
+| --------------------------- | --------------------------- |
+| `Open Notepad`              | Launches Notepad            |
+| `What's on my screen?`      | Analyzes the current screen |
+| `Point at the Start button` | Draws a visual pointer      |
+| `Set volume to 40`          | Adjusts system volume       |
+| `Open Chrome`               | Launches the browser        |
+| `Search lofi on YouTube`    | Searches within the website |
+
+## Web Intelligence
+
+Ultron can perform web research and interact with websites through browser automation.
+
+Capabilities include:
+
+- Searching within websites.
+- Reading and extracting webpage content.
+- Researching topics and returning sourced answers.
+- Controlling browser interactions through DevTools.
+
+## File System Operations
+
+Ultron can interact with the local file system.
+
+| Operation | Description                   |
+| --------- | ----------------------------- |
+| Find      | Locate files and folders      |
+| Read      | Retrieve file contents        |
+| Write     | Create or modify files        |
+| Move      | Move files between locations  |
+| Copy      | Duplicate files               |
+| Delete    | Send files to the Recycle Bin |
+
+## AI-Powered Coding
+
+Ultron can generate and execute Python and JavaScript code based on user instructions.
+
+Example:
+
+```text
+Write a Python script that renames
+all my photos according to their creation date.
+```
+
+Ultron processes the request and uses its coding and execution capabilities to perform the task.
+
+---
+
+## Memory & Knowledge Base
+
+Ultron includes persistent memory and a searchable knowledge base.
+
+It can store information for future interactions instead of treating every conversation as an entirely new session.
+
+### Memory workflow
+
+```mermaid
+flowchart TD
+    A["Information Provided"] --> B["Memory Processing"]
+    B --> C["Persistent Storage"]
+    C --> D["Knowledge Base"]
+
+    E["Future User Query"] --> F["Memory Retrieval"]
+    D --> F
+    F --> G["Relevant Context"]
+    G --> H["AI Response"]
+```
+
+### Memory capabilities
+
+- Save personal preferences and useful facts.
+- Store notes and information from files.
+- Ingest files and folders.
+- Search previously stored information.
+- Delete stored knowledge.
+- Rebuild knowledge-base search vectors.
+
+Memory and knowledge-base data are stored locally under:
+
+```text
+%USERPROFILE%\.ultron
+```
+
+---
+
+## Voice Interface
+
+Ultron supports voice interaction through a wake-word-based workflow.
+
+1. Start Ultron in voice mode.
+2. Say **"Ultron"** to activate it.
+3. Speak your instruction.
+4. Ultron processes the request.
+5. The session ends after a short silence.
+6. Say the wake word again to start another interaction.
+
+Voice mode uses Vosk for wake-word recognition and requires a microphone and speakers.
+
+---
+
+## Getting Started
+
+### Requirements
+
+| Requirement      | Version                 |
+| ---------------- | ----------------------- |
+| Operating System | Windows 10 / 11         |
+| Python           | 3.10+                   |
+| Gemini API       | API key required        |
+| Microphone       | Required for voice mode |
+| Speakers         | Required for voice mode |
+
+### 1. Clone the repository
 
 ```powershell
 git clone https://github.com/sai262009/ultron-assistant.git
 cd ultron-assistant
+```
+
+### 2. Create a virtual environment
+
+```powershell
 python -m venv .venv
 .venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```powershell
 pip install -r requirements.txt
 ```
 
-### 2. Get a Gemini API key (required)
+### 4. Configure Gemini API
 
-1. Sign in to [Google AI Studio](https://aistudio.google.com/) and create an API key.
-2. Run `copy .env.example .env`, then `notepad .env`.
-3. Set `GEMINI_API_KEY` to your key and `GEMINI_USAGE_TIER` to match your quota.
+Get an API key from [Google AI Studio](https://aistudio.google.com/).
 
-Never commit `.env`.
+Create your environment file:
 
-### 3. Download the Vosk model (voice mode only)
+```powershell
+copy .env.example .env
+notepad .env
+```
 
-The wake-word model is not included in this repository.
+Configure:
 
-1. Download [vosk-model-small-en-us-0.15.zip](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip).
-2. Unzip it into a `models` folder in the project, so you have `models\vosk-model-small-en-us-0.15\`.
+```env
+GEMINI_API_KEY=your_api_key_here
+GEMINI_USAGE_TIER=your_usage_tier
+```
 
-To keep it elsewhere, set `VOSK_MODEL_PATH` in `.env`.
+Never commit your `.env` file or expose API keys publicly.
 
-### 4. Run
+### 5. Configure voice mode (optional)
+
+Download the Vosk English model:
+
+[Download Vosk Model](https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip)
+
+Extract it into:
+
+```text
+models/
+└── vosk-model-small-en-us-0.15/
+```
+
+Alternatively, configure `VOSK_MODEL_PATH` in your environment file.
+
+### 6. Launch Ultron
 
 ```powershell
 python -m ultron
 ```
 
-## How to use
+Choose your preferred interaction mode:
 
-At startup choose `1` for text or `2` for voice.
+- `1` — Text mode
+- `2` — Voice mode
 
-- **Text:** type what you want in plain language.
-- **Voice:** say "Ultron", then speak. The session ends after a short silence; say the wake word again. Say "stop" or "cancel" to end a task.
-- **Abort:** press F12.
+---
 
-### Things to try
+## Example Commands
 
-| Say or type | Result |
-| --- | --- |
-| `open notepad` | Launches the app |
-| `search lofi on youtube` | Searches inside the site |
-| `what's on my screen` | Describes the screen |
-| `point at the start button` | Draws an arrow to it |
-| `set volume to 40` | Changes system volume |
-| `what's in my downloads folder` | Lists the folder |
-| `set a timer for 10 minutes` | Starts a timer |
-| `add todo submit the report` | Saves a to-do |
-| `remember that I prefer dark mode` | Stores a fact |
-| `research the best budget mechanical keyboards` | Returns a sourced answer |
-| `write a python script that renames my photos by date` | Writes code |
+| Command                                                | Description                |
+| ------------------------------------------------------ | -------------------------- |
+| `open notepad`                                         | Open an application        |
+| `search lofi on youtube`                               | Search a website           |
+| `what's on my screen`                                  | Analyze your screen        |
+| `point at the start button`                            | Highlight a screen element |
+| `set volume to 40`                                     | Adjust system volume       |
+| `what's in my downloads folder`                        | Inspect a directory        |
+| `set a timer for 10 minutes`                           | Create a timer             |
+| `add todo submit the report`                           | Save a to-do               |
+| `remember that I prefer dark mode`                     | Store a memory             |
+| `research the best budget mechanical keyboards`        | Perform web research       |
+| `write a python script that renames my photos by date` | Generate code              |
 
-### Text mode commands
+## Terminal Commands
 
-| Command | Action |
-| --- | --- |
-| `/help` | List commands |
-| `/status` | Show what Ultron is doing |
-| `/stop` | Cancel the running task |
-| `/reset` | Start a fresh conversation |
-| `/clear` | Clear the terminal |
-| `/erase` | Remove drawings from the screen |
-| `/quiet` | Show or hide technical logs |
-| `/learn <text>` | Save a note |
-| `/see [note]` | Save what is on screen |
-| `/ingest <path>` | Save a file or folder |
-| `/recall <query>` | Search saved material |
-| `/forget <text or id>` | Delete saved items |
-| `/kb` | Show what is stored (`/kb reindex` rebuilds search vectors) |
-| `exit` | Quit |
+| Command                | Function                   |
+| ---------------------- | -------------------------- |
+| `/help`                | Display available commands |
+| `/status`              | Show active task status    |
+| `/stop`                | Cancel a running task      |
+| `/reset`               | Start a fresh conversation |
+| `/clear`               | Clear the terminal         |
+| `/erase`               | Remove screen drawings     |
+| `/quiet`               | Toggle technical logs      |
+| `/learn <text>`        | Save a note                |
+| `/see [note]`          | Save screen information    |
+| `/ingest <path>`       | Ingest a file or folder    |
+| `/recall <query>`      | Search stored information  |
+| `/forget <text or id>` | Delete stored items        |
+| `/kb`                  | Inspect the knowledge base |
+| `/kb reindex`          | Rebuild search vectors     |
+| `exit`                 | Exit Ultron                |
 
-## How it works
+---
 
-Simple commands run instantly on your PC without a model. Other requests go to a Gemini worker, and hard coding or planning goes to a larger model. See [Architecture](docs/ARCHITECTURE.md).
+## Privacy & Security
 
-## Privacy and safety
+Ultron has access to powerful system-level capabilities. Responsible usage is important.
 
-- Ultron can control your mouse, keyboard and files and run code. Run it only on a machine where you accept that.
-- Requests, screen content and audio from active voice sessions are sent to Google's Gemini API. Optional Langfuse tracing sends task data to Langfuse.
-- Memory and the knowledge base are stored in `%USERPROFILE%\.ultron`.
+- Ultron can control the mouse, keyboard, applications, and files.
+- Generated code can be executed on the local machine.
+- Requests, screen content, and active voice-session audio are sent to Google's Gemini API.
+- Optional Langfuse tracing can send task data to Langfuse.
+- Persistent memory and knowledge-base data are stored locally in `%USERPROFILE%\.ultron`.
 
-## Documentation
+Only run Ultron on a machine where you trust its execution permissions.
 
-- [Setup](docs/SETUP.md)
-- [Configuration](docs/CONFIGURATION.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Troubleshooting](docs/TROUBLESHOOTING.md)
-- [Building the executable](docs/BUILDING.md)
-- [Benchmarks](benchmarks/README.md)
+Never upload API keys, `.env` files, private credentials, or other sensitive information to GitHub.
+
+---
+
+## Project Documentation
+
+| Document                                   | Description                             |
+| ------------------------------------------ | --------------------------------------- |
+| [Setup](docs/SETUP.md)                     | Detailed installation instructions      |
+| [Configuration](docs/CONFIGURATION.md)     | Environment variables and configuration |
+| [Architecture](docs/ARCHITECTURE.md)       | Internal system architecture            |
+| [Tools](docs/TOOLS.md)                     | Available tools and capabilities        |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Common problems and solutions           |
+| [Building](docs/BUILDING.md)               | Building an executable                  |
+| [Benchmarks](benchmarks/README.md)         | Performance benchmarks                  |
+
+---
 
 ## Development
 
+Install development dependencies:
+
 ```powershell
 pip install -r requirements-dev.txt
+```
+
+Run the test suite:
+
+```powershell
 python -m pytest -q
 ```
 
+---
+
 ## License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+\<p align="center">   \<strong>ULTRON\</strong>   \<br>   An AI assistant built to turn instructions into actions. \</p>
