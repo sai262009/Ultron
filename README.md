@@ -1,8 +1,8 @@
 # ULTRON — Autonomous AI Desktop Assistant
 
-\<p align="center">   \<strong>A conversational AI that doesn't just answer. It acts.\</strong> \</p>
+A conversational AI that doesn't just answer. It acts.
 
-\<p align="center">   An intelligent Windows desktop assistant powered by Google Gemini and LangGraph, capable of understanding your screen, controlling applications, managing files, researching the web, writing code, and remembering information. \</p>
+An intelligent Windows desktop assistant powered by Google Gemini and LangGraph, capable of understanding your screen, controlling applications, managing files, researching the web, writing code, and remembering information.
 
 ---
 
