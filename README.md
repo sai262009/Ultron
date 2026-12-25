@@ -260,7 +260,7 @@ Configure:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
-GEMINI_USAGE_TIER=your_usage_tier
+GEMINI_USAGE_TIER=free
 ```
 
 Never commit your `.env` file or expose API keys publicly.
