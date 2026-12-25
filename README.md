@@ -41,54 +41,44 @@ From opening applications and manipulating files to researching websites, writin
 
 ## System Architecture
 
-Ultron uses a multi-layer architecture to translate natural language into executable computer actions.
+Ultron routes requests through three execution tiers, from deterministic local commands to model-driven reasoning and advanced planning.
 
 ### High-level architecture
 
 ```mermaid
 flowchart TD
-    A["User Input"] --> B{"Input Mode"}
-    B --> C["Text Interface"]
-    B --> D["Voice Interface"]
-
-    C --> E["Intent Processing"]
-    D --> E
-
-    E --> F{"Request Type"}
-
-    F -->|"Simple Command"| G["Fast Execution Path"]
-    F -->|"Complex Request"| H["Gemini AI Worker"]
-    F -->|"Advanced Planning / Coding"| I["Larger Model"]
-
-    G --> J["Tool Selection"]
-    H --> J
-    I --> J
-
-    J --> K["Execution Layer"]
-
-    K --> L["Desktop Control"]
-    K --> M["Browser & Web"]
-    K --> N["File System"]
-    K --> O["Code Runtime"]
-    K --> P["Memory & Knowledge Base"]
-
-    L --> Q["Execution Result"]
-    M --> Q
-    N --> Q
-    O --> Q
-    P --> Q
-
-    Q --> R["Response to User"]
+    A["Text or Voice Input"] --> B["Intent Processing"]
+    B --> C{"Local regex match?"}
+    C -->|Yes| D["Tier 1: Local Router + Direct Tools"]
+    C -->|No| E{"Complexity / Task Type"}
+    E -->|General task| F["Tier 2: Gemini Flash Lite"]
+    E -->|Advanced planning or coding| G["Tier 3: Hydrogen / Helium"]
+    G -->|Fallback when unavailable| F
+    D --> H["Tool Execution"]
+    F --> H
+    G --> H
+    H --> I["Desktop, Browser, Files, Code, Memory"]
+    I --> J["Verified Result"]
+    J --> K["Response to User"]
 ```
+
+### Three-tier execution
+
+| Tier | Engine | Responsibility |
+| --- | --- | --- |
+| **1 — Local** | Regex router and direct tools | Handles deterministic, recognized commands locally without an LLM call. |
+| **2 — General AI** | Gemini Flash Lite | Handles natural-language tasks and tool use that need model interpretation or reasoning. |
+| **3 — Advanced AI** | Gemini Hydrogen, with Helium as an alternative | Handles coding and higher-complexity planning, subject to tier-3 limits and model availability. |
 
 ### How a request is processed
 
 1. **Input:** The user provides an instruction through text or voice.
-2. **Interpretation:** Ultron identifies the requested task.
-3. **Routing:** Simple commands use the fast execution path. More complex tasks are delegated to AI workers.
-4. **Tool selection:** The appropriate desktop, browser, file, or productivity tools are selected.
-5. **Execution:** The selected tools perform the requested operations.
-6. **Response:** Results are returned to the user.
+2. **Local routing:** The regex router checks whether the request matches a supported deterministic command. Matching commands execute directly through Tier 1 tools.
+3. **Model routing:** Requests that do not match the local router are evaluated by the task policy. General tasks use Gemini Flash Lite (Tier 2); coding and sufficiently complex tasks can use Tier 3.
+4. **Tool execution:** The selected agent calls desktop, browser, file, code, or knowledge tools and verifies results.
+5. **Fallback:** If an advanced model is unavailable or rate-limited, the applicable task path can fall back to Flash Lite or the legacy execution loop.
+
+**Implementation note:** The current source still contains legacy `tier0` package names and records the Flash Lite worker using internal tier value `0`. The public architecture is three tiers (1–3), but the internal routing labels have not yet been normalized to that numbering.
 
 ---
 
@@ -238,8 +228,8 @@ Voice mode uses Vosk for wake-word recognition and requires a microphone and spe
 ### 1. Clone the repository
 
 ```powershell
-git clone https://github.com/sai262009/ultron-assistant.git
-cd ultron-assistant
+git clone https://github.com/sai262009/Ultron.git
+cd Ultron
 ```
 
 ### 2. Create a virtual environment
