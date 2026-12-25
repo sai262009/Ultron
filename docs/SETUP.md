@@ -12,8 +12,8 @@
 ## Install from source
 
 ```powershell
-git clone https://github.com/<you>/ultron-assistant.git
-cd ultron-assistant
+git clone https://github.com/sai262009/Ultron.git
+cd Ultron
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
