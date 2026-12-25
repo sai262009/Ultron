@@ -5,7 +5,7 @@ Set variables in `.env` (project root, or next to `Ultron.exe`). Anything not li
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | none | Required. |
-| `LIVE_MODEL` | `gemini-4-live` | Live voice and worker model. |
+| `LIVE_MODEL` | `gemini-4-live` | Gemini Live model used for voice sessions. |
 | `CHAT_MODEL` | `MODEL` in config | Text-mode chat model. |
 | `CHAT_THINKING` | empty | Optional thinking level for chat. |
 | `TIER3_MODEL` | `gemini-4-hydrogen` | Deep reasoning, planning and coding model. |
@@ -18,7 +18,7 @@ Set variables in `.env` (project root, or next to `Ultron.exe`). Anything not li
 | `CDP_PORT` | `9222` | Browser DevTools port. |
 | `ULTRON_BROWSER` | `vivaldi` | `vivaldi`, `chrome`, `msedge`, `brave` or `opera`. |
 | `AMAZON_DOMAIN` | `amazon.com` | Domain used by Amazon searches. |
-| `ULTRON_LIVE_WORKER` | `1` | `0` skips the Live worker and uses the text agent. |
+
 | `ULTRON_UIA_ONLY` | `0` | `1` limits tools to UI Automation and keyboard. |
 | `ULTRON_RAG` | `1` | `0` disables the knowledge base. |
 | `ULTRON_RAG_AUTOSAVE` | `1` | `0` saves only what you ask it to. |
