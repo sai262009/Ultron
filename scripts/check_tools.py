@@ -73,6 +73,8 @@ def build_cases(ctx):
 
     add("what_can_you_do", "safe", {}, contains("YOU CAN"), group="Meta")
     add("get_time", "safe", {}, contains(":"), group="Meta")
+    add("ask_user", "safe", {"question": ""}, contains("no question"), group="Meta")  # empty question returns without waiting
+    add("check_user_updates", "safe", {}, contains("no new instructions"), group="Meta")
     add("list_workspace", "safe", {}, anything, group="Code")
     add("run_code", "safe", {"code": "print(6*7)"}, contains("42"), group="Code")
     add("make_folder", "safe", {"path": str(d / "sub")}, contains("created"), group="Files")
@@ -103,6 +105,12 @@ def build_cases(ctx):
 
     add("screenshot", "desktop", {}, nonempty, group="Screen")
     add("show_desktop", "desktop", {}, anything, group="Windows")
+    add("draw_text", "desktop", {"text": "ultron check", "seconds": 2}, contains("text shown"), group="Screen")
+    add("draw_shapes", "desktop", {"shapes": '[{"type": "circle", "x": 50, "y": 50, "r": 3, "seconds": 2}]'}, contains("drew 1"), group="Screen")
+    add("draw_random", "desktop", {"kind": "circles", "count": 2, "seconds": 2}, contains("drew 2"), group="Screen")
+    add("point_at", "desktop", {"target": "start", "seconds": 2}, nonempty, soft=True, group="Screen")
+    add("clear_drawings", "desktop", {}, contains("cleared"), group="Screen")
+    add("set_volume", "desktop", {"level": 30}, contains("30%"), soft=True, group="Windows")
     add("open_path", "desktop", {"path": str(d)}, contains("open"), group="Files")
     add("open_app", "desktop", {"name": "notepad"}, contains("notepad"), soft=True, timeout=40, group="Windows")
     add("focus_window", "desktop", {"title": "notepad"}, contains("focused"), soft=True, group="Windows")
@@ -132,6 +140,7 @@ def build_cases(ctx):
     add("select_tab", "browser", {"target": "example"}, nonempty, soft=True, group="Browser")
     add("refresh_tab", "browser", {}, nonempty, soft=True, group="Browser")
     add("go_to", "browser", {"text": "example.org"}, nonempty, soft=True, group="Browser")
+    add("attach_files", "browser", {"paths": f}, contains("picked"), soft=True, group="Browser")  # WARN unless an upload form is open
     add("list_tabs", "browser", {}, nonempty, group="DevTools")
     add("devtools_launch", "browser", {"url": "https://example.com"}, nonempty, timeout=60, group="DevTools")
     add("devtools_tabs", "browser", {}, contains("example"), group="DevTools")
